@@ -9,19 +9,21 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
+    container: debian:trixie
     steps:
+      - name: Linux deps
+        run: |
+          apt-get update
+          apt-get install -y git curl unzip xz-utils zip ca-certificates clang cmake ninja-build pkg-config \
+            libgtk-3-dev liblzma-dev libsecret-1-dev libepoxy-dev libwayland-dev \
+            libwpewebkit-2.0-dev libwpe-1.0-dev libwpebackend-fdo-1.0-dev
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
-      - name: Linux deps
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev \
-            libsecret-1-dev libepoxy-dev libwayland-dev \
-            libwpewebkit-1.1-dev libwpe-1.0-dev libwpebackend-fdo-1.0-dev
+      - run: git config --global --add safe.directory '*'
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
       - run: flutter build linux --release

@@ -5,10 +5,10 @@
 list(APPEND FLUTTER_PLUGIN_LIST
   dynamic_color
   flutter_inappwebview_windows
-  flutter_thermal_printer
   permission_handler_windows
   screen_retriever_windows
   universal_ble
+  flutter_thermal_printer
   url_launcher_windows
   window_manager
 )
