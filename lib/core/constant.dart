@@ -10,7 +10,7 @@ String getRootWebPath() {
   if (Platform.isAndroid) return ANDROID_BRIDGE_ROOT;
 
   return p.join(
-    Platform.environment['USERPROFILE'] ?? '',
+    Platform.environment['USERPROFILE'] ?? Platform.environment['HOME'] ?? '',
     'Bridge',
   );
 }
@@ -19,7 +19,7 @@ String getWebPath() {
   if (Platform.isAndroid) return ANDROID_BRIDGE_WEB_PATH;
 
   return p.join(
-    Platform.environment['USERPROFILE'] ?? '',
+    Platform.environment['USERPROFILE'] ?? Platform.environment['HOME'] ?? '',
     'Bridge',
     'web',
   );
